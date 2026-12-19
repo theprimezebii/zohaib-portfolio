@@ -1,0 +1,20 @@
+# Secrets & local runtime files
+.env
+backend/.env
+*.env
+fallback_store.json
+zohaib_backup.json
+tmp_cache/
+*.bak
+*.zip
+
+# Dependencies & build artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
