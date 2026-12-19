@@ -2,11 +2,11 @@ import os
 import base64
 from datetime import datetime, timezone
 try:
-    from .db import get_db
+    from db import get_db
 except ImportError:
     from backend.db import get_db
 try:
-    from .auth import hash_password
+    from auth import hash_password
 except ImportError:
     from backend.auth import hash_password
 

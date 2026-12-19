@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from typing import Optional
 from fastapi import HTTPException, Header
 try:
-    from .config import JWT_SECRET
+    from config import JWT_SECRET
 except ImportError:
     from backend.config import JWT_SECRET
 

@@ -225,7 +225,7 @@ def set_mongo_uri_and_test(new_uri: str, db_name: str | None = None):
     _persist_mongo_uri(cleaned)
     try:
         try:
-            from .config import save_mongo_uri
+            from config import save_mongo_uri
         except ImportError:
             from backend.config import save_mongo_uri
         save_mongo_uri(cleaned)

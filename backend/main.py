@@ -9,19 +9,19 @@ from datetime import datetime, timezone
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 try:
-    from .config import IS_VERCEL, get_mongo_uri
+    from config import IS_VERCEL, get_mongo_uri
 except ImportError:
     from backend.config import IS_VERCEL, get_mongo_uri
 try:
-    from .db import get_db, set_mongo_uri_and_test
+    from db import get_db, set_mongo_uri_and_test
 except ImportError:
     from backend.db import get_db, set_mongo_uri_and_test
 try:
-    from .auth import hash_password, verify_password, make_token, verify_token
+    from auth import hash_password, verify_password, make_token, verify_token
 except ImportError:
     from backend.auth import hash_password, verify_password, make_token, verify_token
 try:
-    from .models import AuthPayload, ProfileData, DatabaseConfigPayload
+    from models import AuthPayload, ProfileData, DatabaseConfigPayload
 except ImportError:
     from backend.models import AuthPayload, ProfileData, DatabaseConfigPayload
 
@@ -207,7 +207,7 @@ def get_primary_portfolio():
 from bson import ObjectId
 from datetime import datetime, timezone
 try:
-    from .models import ContactMessagePayload
+    from models import ContactMessagePayload
 except ImportError:
     from backend.models import ContactMessagePayload
 
