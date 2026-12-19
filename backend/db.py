@@ -224,7 +224,10 @@ def set_mongo_uri_and_test(new_uri: str, db_name: str | None = None):
     _ATLAS_OK_UNTIL = 0.0
     _persist_mongo_uri(cleaned)
     try:
-        from backend.config import save_mongo_uri
+        try:
+            from .config import save_mongo_uri
+        except ImportError:
+            from backend.config import save_mongo_uri
         save_mongo_uri(cleaned)
     except Exception:
         pass
