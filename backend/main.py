@@ -248,7 +248,7 @@ def delete_message(msg_id: str, user: dict = Depends(verify_token)):
 
 try:
 
-    from .models import AssistantQuery
+    try:`n        from models import AssistantQuery`n    except ImportError:`n        from backend.models import AssistantQuery
 
 except ImportError:
 
