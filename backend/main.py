@@ -11,19 +11,31 @@ from fastapi.middleware.cors import CORSMiddleware
 try:
     from config import IS_VERCEL, get_mongo_uri
 except ImportError:
-    from backend.config import IS_VERCEL, get_mongo_uri
+    try:
+        from config import IS_VERCEL, get_mongo_uri
+    except ImportError:
+        from backend.config import IS_VERCEL, get_mongo_uri
 try:
     from db import get_db, set_mongo_uri_and_test
 except ImportError:
-    from backend.db import get_db, set_mongo_uri_and_test
+    try:
+        from db import get_db, set_mongo_uri_and_test
+    except ImportError:
+        from backend.db import get_db, set_mongo_uri_and_test
 try:
     from auth import hash_password, verify_password, make_token, verify_token
 except ImportError:
-    from backend.auth import hash_password, verify_password, make_token, verify_token
+    try:
+        from auth import hash_password, verify_password, make_token, verify_token
+    except ImportError:
+        from backend.auth import hash_password, verify_password, make_token, verify_token
 try:
     from models import AuthPayload, ProfileData, DatabaseConfigPayload
 except ImportError:
-    from backend.models import AuthPayload, ProfileData, DatabaseConfigPayload
+    try:
+        from models import AuthPayload, ProfileData, DatabaseConfigPayload
+    except ImportError:
+        from backend.models import AuthPayload, ProfileData, DatabaseConfigPayload
 
 app = FastAPI(title="Dynamic Portfolio CMS API")
 
@@ -209,7 +221,10 @@ from datetime import datetime, timezone
 try:
     from models import ContactMessagePayload
 except ImportError:
-    from backend.models import ContactMessagePayload
+    try:
+        from models import ContactMessagePayload
+    except ImportError:
+        from backend.models import ContactMessagePayload
 
 @app.post("/api/contact")
 def submit_contact(payload: ContactMessagePayload):
@@ -248,11 +263,17 @@ def delete_message(msg_id: str, user: dict = Depends(verify_token)):
 
 try:
 
-    try:`n        from models import AssistantQuery`n    except ImportError:`n        from backend.models import AssistantQuery
+    try:
+        from models import AssistantQuery
+    except ImportError:
+        from backend.models import AssistantQuery
 
 except ImportError:
 
-    from backend.models import AssistantQuery
+    try:
+        from models import AssistantQuery
+    except ImportError:
+        from backend.models import AssistantQuery
 
 @app.post("/api/assistant")
 def portfolio_assistant(payload: dict):
