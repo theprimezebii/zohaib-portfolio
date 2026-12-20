@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/admin/
+
+Sitemap: https://zohaib-portfolio-neon.vercel.app/sitemap.xml
