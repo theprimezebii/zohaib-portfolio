@@ -315,42 +315,55 @@ export default function BlogView({ activePortfolio, onBack }) {
           background: #ffffff !important;
           color: #0f172a !important;
         }
-        @media (max-width: 640px) {
-          .container { padding-left: 14px !important; padding-right: 14px !important; }
-          .blog-hero-header { padding: 20px 16px !important; }
-          .blog-reader-card { border-radius: 14px !important; }
-          .blog-reader-body { padding: 18px 14px !important; font-size: 15px !important; line-height: 1.68 !important; overflow-wrap: anywhere; }
-          .blog-reader-body pre, .blog-reader-body code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
-          .blog-reader-body h2 { font-size: 1.25rem !important; }
-          .blog-reader-body h3 { font-size: 1.08rem !important; }
+@media (max-width: 640px) {
+          .container {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding-left: 8px !important;
+            padding-right: 8px !important;
+            box-sizing: border-box !important;
+          }
+          .blog-hero-header {
+            padding: 14px 12px !important;
+            border-radius: 12px !important;
+          }
+          .card,
+          .blog-reader-card {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            border-radius: 12px !important;
+            box-sizing: border-box !important;
+          }
+          .card > div,
+          .card > div:last-child,
+          .blog-reader-body {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+          }
+          .blog-reader-body {
+            padding-top: 14px !important;
+            padding-bottom: 16px !important;
+            font-size: 0.95rem !important;
+            line-height: 1.65 !important;
+            overflow-wrap: anywhere;
+          }
+          .blog-reader-body pre,
+          .blog-reader-body code {
+            max-width: 100% !important;
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+          }
         }
-
-        html[data-theme="light"] .blog-prose { color: #1e293b !important; }
-        html[data-theme="light"] .blog-prose b, html[data-theme="light"] .blog-prose strong { color: #0f172a !important; }
-        html[data-theme="light"] .blog-prose i, html[data-theme="light"] .blog-prose em { color: #312e81 !important; }
-        html[data-theme="light"] .blog-prose u { text-decoration-color: #047857 !important; }
-        html[data-theme="light"] .blog-prose a { color: #047857 !important; }
-        html[data-theme="light"] .blog-prose mark { background: #fde047 !important; color: #0f172a !important; }
-
-          background: #0f172a !important;
-          border-color: #0f172a !important;
-          color: #ffffff !important;
-        }
-        html[data-theme="light"] .blog-ref-link {
-          background: #047857 !important;
-          border-color: #047857 !important;
-          color: #ffffff !important;
-        }
-        html[data-theme="light"] .blog-ref-link:hover {
-          background: #0f172a !important;
-          border-color: #0f172a !important;
-          color: #ffffff !important;
-        }
-        html[data-theme="light"] .blog-hero-header h1 { color: #ffffff !important; }
-        html[data-theme="light"] .blog-hero-header p, html[data-theme="light"] .blog-hero-header span { color: #f1f5f9 !important; }
       `}</style>
 
-      <div className="container" style={{ maxWidth: 1040 }}>
+      <div className="container" style={{ maxWidth: 1040, width: "100%" }}>
         {/* Compact top bar */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
           <button
