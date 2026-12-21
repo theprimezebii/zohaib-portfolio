@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { useApiController } from "./api.js";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
@@ -43,13 +43,16 @@ export default function App() {
 
   return (
     <>
-    <AnimatePresence>
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence>
       {showIntro && <IntroLoader onDone={() => setShowIntro(false)} />}
     </AnimatePresence>
+    </MotionConfig>
     <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <Navbar name={activePortfolio?.profile?.full_name || "Zohaib Madni"} email={activePortfolio?.profile?.email || "theprimezebii@gmail.com"} />
       <main className="container" style={{ flex: 1, width: "100%" }}>
-        <AnimatePresence mode="wait">
+        <MotionConfig reducedMotion="user">
+      <AnimatePresence mode="wait">
           {(route === "#/" || route === "" || route.startsWith("#/u/")) && (
             <PortfolioView activePortfolio={activePortfolio} loading={loading} err={err} />
           )}
@@ -65,6 +68,7 @@ export default function App() {
             />
           )}
         </AnimatePresence>
+    </MotionConfig>
       </main>
       <Footer profile={activePortfolio?.profile} />
     </div>
