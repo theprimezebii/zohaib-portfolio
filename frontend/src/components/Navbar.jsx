@@ -24,15 +24,72 @@ export default function Navbar({ name = "Zohaib Madni", email = "theprimezebii@g
     setOpen(false);
     if (id === "blog") {
       window.location.hash = "#/blog";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       return;
     }
+
+    const getOffset = () => {
+      const navEl = document.querySelector("header.nav");
+      return navEl ? Math.ceil(navEl.getBoundingClientRect().height) + 12 : 96;
+    };
+
+    const scrollNow = (instant) => {
+      const el = document.getElementById(id);
+      if (!el) return false;
+      const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - getOffset());
+      const html = document.documentElement;
+      const prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      window.scrollTo({ top: targetY, left: 0, behavior: instant ? "instant" : "smooth" });
+      html.style.scrollBehavior = prev;
+      return true;
+    };
+
+    const jumpToSection = (instant) => {
+      let attempts = 0;
+      let lastTop = null;
+      let stable = 0;
+
+      const tick = () => {
+        const el = document.getElementById(id);
+        attempts += 1;
+        if (el && el.getBoundingClientRect().height > 0) {
+          const top = el.getBoundingClientRect().top;
+          if (lastTop !== null && Math.abs(top - lastTop) < 2) {
+            stable += 1;
+          } else {
+            stable = 0;
+          }
+          lastTop = top;
+
+          if (stable >= 3 || attempts >= 35) {
+            scrollNow(instant);
+            if (instant) {
+              setTimeout(() => scrollNow(true), 180);
+            }
+            return;
+          }
+        }
+        if (attempts < 90) requestAnimationFrame(tick);
+      };
+
+      requestAnimationFrame(tick);
+    };
+
     if (window.location.hash !== "#/" && window.location.hash !== "") {
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+      const onReturn = () => {
+        window.removeEventListener("hashchange", onReturn);
+        requestAnimationFrame(() => requestAnimationFrame(() => jumpToSection(true)));
+      };
+      window.addEventListener("hashchange", onReturn, { once: true });
       window.location.hash = "#/";
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 120);
       return;
     }
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+    jumpToSection(false);
   };
 
   return (

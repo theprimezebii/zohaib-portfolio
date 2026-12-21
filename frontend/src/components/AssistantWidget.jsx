@@ -163,9 +163,9 @@ export default function AssistantWidget({
   };
 
   return (
-    <div style={{ position: "fixed", bottom: 22, right: 22, zIndex: 9999, fontFamily: "inherit" }}>
+    <div data-zolf-widget="true" style={{ position: "fixed", bottom: 22, right: 22, zIndex: 9999, fontFamily: "inherit", colorScheme: "dark" }}>
       {open ? (
-        <div className="card" style={{ width: 380, maxWidth: "92vw", height: 520, maxHeight: "82vh", display: "flex", flexDirection: "column", padding: 0, background: "var(--card, #0f172a)", border: "1px solid var(--border, rgba(148,163,184,0.22))", borderRadius: 16, boxShadow: "0 20px 50px rgba(0,0,0,0.5)", overflow: "hidden", color: "var(--text, #e2e8f0)" }}>
+        <div data-zolf-panel="true" className="card" style={{ width: 380, maxWidth: "92vw", height: 520, maxHeight: "82vh", display: "flex", flexDirection: "column", padding: 0, background: "var(--card, #0f172a)", border: "1px solid var(--border, rgba(148,163,184,0.22))", borderRadius: 16, boxShadow: "0 20px 50px rgba(0,0,0,0.5)", overflow: "hidden", color: "var(--text, #e2e8f0)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "13px 16px", background: "rgba(15,23,42,0.92)", borderBottom: "1px solid var(--border, rgba(148,163,184,0.18))" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ width: 36, height: 36, borderRadius: 10, background: "linear-gradient(135deg, rgba(99,102,241,0.28), rgba(14,165,233,0.28))", border: "1px solid rgba(99,102,241,0.45)", display: "grid", placeItems: "center", color: "#e0e7ff" }}>
@@ -207,7 +207,7 @@ export default function AssistantWidget({
           </form>
         </div>
       ) : (
-        <button type="button" onClick={() => setOpen(true)} aria-label={`Open ${assistantName}`} style={{ display: "flex", alignItems: "center", gap: 9, padding: "11px 16px", borderRadius: 999, background: "var(--card, #0f172a)", color: "#f8fafc", border: "1px solid rgba(148,163,184,0.28)", boxShadow: "0 12px 30px rgba(0,0,0,0.45)", cursor: "pointer", fontWeight: 600, fontSize: 13.5 }}>
+        <button type="button" data-zolf-toggle="true" onClick={() => setOpen(true)} aria-label={`Open ${assistantName}`} style={{ display: "flex", alignItems: "center", gap: 9, padding: "11px 16px", borderRadius: 999, background: "var(--card, #0f172a)", color: "#f8fafc", border: "1px solid rgba(148,163,184,0.28)", boxShadow: "0 12px 30px rgba(0,0,0,0.45)", cursor: "pointer", fontWeight: 600, fontSize: 13.5 }}>
           <span style={{ width: 26, height: 26, borderRadius: 8, background: "linear-gradient(135deg, rgba(99,102,241,0.32), rgba(14,165,233,0.32))", display: "grid", placeItems: "center", color: "#e0e7ff" }}>
             <Bot size={16} />
           </span>
