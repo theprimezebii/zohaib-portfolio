@@ -4,11 +4,17 @@ from datetime import datetime, timezone
 try:
     from db import get_db
 except ImportError:
-    from backend.db import get_db
+    try:
+        from db import get_db
+    except ImportError:
+        from backend.db import get_db
 try:
     from auth import hash_password
 except ImportError:
-    from backend.auth import hash_password
+    try:
+        from auth import hash_password
+    except ImportError:
+        from backend.auth import hash_password
 
 import html
 def make_svg(title, subtitle, c1, c2):

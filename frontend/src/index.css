@@ -1288,3 +1288,528 @@ html {
     font-size: 0.65rem;
   }
 }
+
+/* === LIGHT THEME (SINGLE CLEAN PASS, NO SKY BLUE) === */
+html[data-theme="light"] {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --border: rgba(15, 23, 42, 0.16);
+  --text: #0f172a;
+  --muted: #334155;
+  --accent: #0f172a;
+  --accent-2: #065f46;
+  --accent-3: #047857;
+  --danger: #be123c;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] #root {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme="light"] nav,
+html[data-theme="light"] header {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  backdrop-filter: blur(12px);
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .blog-card,
+html[data-theme="light"] #contact form.glass {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: var(--border);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] #certifications .fb-cert-frame {
+  background: #f8fafc;
+  border-color: var(--border);
+}
+html[data-theme="light"] #certifications .fb-cert-inner {
+  background: #ffffff;
+  border-color: var(--border);
+}
+html[data-theme="light"] #certifications .fb-cert-name {
+  color: #0f172a;
+}
+html[data-theme="light"] #certifications .fb-cert-sub {
+  color: #334155;
+}
+
+html[data-theme="light"] .badge,
+html[data-theme="light"] .blog-tag-pill {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+html[data-theme="light"] .blog-prose {
+  color: #1e293b;
+}
+html[data-theme="light"] .blog-prose b,
+html[data-theme="light"] .blog-prose strong,
+html[data-theme="light"] .blog-ref-heading {
+  color: #0f172a;
+}
+html[data-theme="light"] .blog-prose a {
+  color: #047857;
+}
+html[data-theme="light"] .blog-prose mark {
+  background: #fde047;
+  color: #0f172a;
+}
+html[data-theme="light"] .blog-ref-link {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .blog-hero-header h1 {
+  color: #ffffff;
+}
+html[data-theme="light"] .blog-hero-header p,
+html[data-theme="light"] .blog-hero-header span {
+  color: #f1f5f9;
+}
+
+html[data-theme="light"] .input,
+html[data-theme="light"] .textarea,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.24);
+}
+
+html[data-theme="light"] footer {
+  background: #e2e8f0;
+  color: #0f172a;
+  border-top: 1px solid var(--border);
+}
+
+/* === LIGHT THEME BOLD PASS (SCOPED, NO SKY BLUE) === */
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] .section-title,
+html[data-theme="light"] .hero-metric-val,
+html[data-theme="light"] .fb-cert-name,
+html[data-theme="light"] .blog-card h2,
+html[data-theme="light"] .blog-ref-heading {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+html[data-theme="light"] p,
+html[data-theme="light"] li,
+html[data-theme="light"] label,
+html[data-theme="light"] .section-sub,
+html[data-theme="light"] .hero-metric-lbl,
+html[data-theme="light"] .fb-cert-sub,
+html[data-theme="light"] .blog-card p,
+html[data-theme="light"] .blog-prose {
+  color: #1e293b;
+  font-weight: 500;
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .blog-card,
+html[data-theme="light"] #contact form.glass {
+  border-width: 1.5px;
+  border-color: rgba(15, 23, 42, 0.24);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .btn,
+html[data-theme="light"] .badge,
+html[data-theme="light"] .blog-tag-pill {
+  font-weight: 700;
+}
+
+html[data-theme="light"] .blog-prose b,
+html[data-theme="light"] .blog-prose strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+html[data-theme="light"] .blog-hero-header h1 {
+  color: #ffffff;
+  font-weight: 800;
+}
+html[data-theme="light"] .blog-hero-header p,
+html[data-theme="light"] .blog-hero-header span {
+  color: #f1f5f9;
+}
+/* === LIGHT THEME POLISH: CTA, CERTS, HEADER === */
+/* 1. Header: single composite layer, no shattering/jitter in light mode */
+html[data-theme="light"] header,
+html[data-theme="light"] nav,
+html[data-theme="light"] .nav,
+html[data-theme="light"] .topbar {
+  background: #f8fafc !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.16) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+  transform: translateZ(0);
+}
+
+/* 2. Hire Me / Message / Primary CTAs: crisp charcoal ink instead of green clot */
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] a.btn-primary,
+html[data-theme="light"] button.btn-primary,
+html[data-theme="light"] [class*="btn-primary"],
+html[data-theme="light"] a[href="#contact"].btn,
+html[data-theme="light"] button[type="submit"].btn {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1.5px solid #0f172a !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16) !important;
+}
+html[data-theme="light"] .btn-primary:hover,
+html[data-theme="light"] a.btn-primary:hover,
+html[data-theme="light"] button.btn-primary:hover,
+html[data-theme="light"] a[href="#contact"].btn:hover,
+html[data-theme="light"] button[type="submit"].btn:hover {
+  background: #065f46 !important;
+  border-color: #065f46 !important;
+  color: #ffffff !important;
+}
+
+/* 3. Certificate fallback frames: clean editorial light styling (no sky blue) */
+html[data-theme="light"] #certifications .fb-cert-frame,
+html[data-theme="light"] .fb-cert-frame {
+  background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%) !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.18) !important;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="light"] #certifications .fb-c-0 { border-top: 4px solid #0f172a !important; }
+html[data-theme="light"] #certifications .fb-c-1 { border-top: 4px solid #065f46 !important; }
+html[data-theme="light"] #certifications .fb-c-2 { border-top: 4px solid #312e81 !important; }
+html[data-theme="light"] #certifications .fb-c-3 { border-top: 4px solid #334155 !important; }
+
+html[data-theme="light"] #certifications .fb-cert-inner {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+html[data-theme="light"] #certifications .fb-cert-name {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+html[data-theme="light"] #certifications .fb-cert-sub {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+/* === HEADER & CTA POLISH V2 === */
+html[data-theme="light"] header,
+html[data-theme="light"] nav,
+html[data-theme="light"] .navbar,
+html[data-theme="light"] .nav,
+html[data-theme="light"] .topbar,
+html[data-theme="light"] .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #f8fafc !important;
+  background-color: #f8fafc !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+html[data-theme="light"] header *,
+html[data-theme="light"] nav * {
+  box-shadow: none !important;
+}
+
+/* Primary CTA in light mode: crisp charcoal, zero neon green blob */
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] a.btn-primary,
+html[data-theme="light"] button.btn-primary,
+html[data-theme="light"] a[href="#contact"].btn,
+html[data-theme="light"] button[type="submit"].btn {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1.5px solid #0f172a !important;
+}
+html[data-theme="light"] .btn-primary:hover,
+html[data-theme="light"] a.btn-primary:hover,
+html[data-theme="light"] button.btn-primary:hover,
+html[data-theme="light"] a[href="#contact"].btn:hover,
+html[data-theme="light"] button[type="submit"].btn:hover {
+  background: #065f46 !important;
+  border-color: #065f46 !important;
+  color: #ffffff !important;
+}
+/* === HEADER & CTA POLISH V3 (NO SLATE) === */
+html[data-theme="light"] header,
+html[data-theme="light"] nav,
+html[data-theme="light"] .navbar,
+html[data-theme="light"] .nav,
+html[data-theme="light"] .topbar,
+html[data-theme="light"] .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 1.5px solid #0f172a !important;
+  box-shadow: none !important;
+  filter: none !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] header a,
+html[data-theme="light"] nav a,
+html[data-theme="light"] header button,
+html[data-theme="light"] nav button {
+  color: #0f172a !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] header a:hover,
+html[data-theme="light"] nav a:hover {
+  color: #047857 !important;
+}
+
+/* Primary CTA in light mode: solid ink with crisp emerald hover */
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] a.btn-primary,
+html[data-theme="light"] button.btn-primary,
+html[data-theme="light"] a[href="#contact"].btn,
+html[data-theme="light"] button[type="submit"].btn {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1.5px solid #0f172a !important;
+}
+
+html[data-theme="light"] .btn-primary:hover,
+html[data-theme="light"] a.btn-primary:hover,
+html[data-theme="light"] button.btn-primary:hover,
+html[data-theme="light"] a[href="#contact"].btn:hover,
+html[data-theme="light"] button[type="submit"].btn:hover {
+  background: #047857 !important;
+  border-color: #047857 !important;
+  color: #ffffff !important;
+}
+/* === CARD SURFACE FIX (NO SLATE) === */
+/* Dark mode cards: deep obsidian-navy + clean emerald/ink edge, zero slate haze */
+html:not([data-theme="light"]) .card,
+html:not([data-theme="light"]) .glass,
+html:not([data-theme="light"]) .blog-card,
+html:not([data-theme="light"]) .blog-reader-card,
+html:not([data-theme="light"]) .blog-reader-body {
+  background: #070c16 !important;
+  background-image: none !important;
+  border-color: rgba(0, 255, 102, 0.22) !important;
+}
+
+/* Light mode cards: pure crisp white + deep ink border, zero slate */
+html[data-theme="light"] .card,
+html[data-theme="light"] .glass,
+html[data-theme="light"] .blog-card,
+html[data-theme="light"] .blog-reader-card,
+html[data-theme="light"] .blog-reader-body {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(15, 23, 42, 0.2) !important;
+}
+
+/* Kill slate/grey inner card fills in light mode */
+html[data-theme="light"] .card .glass,
+html[data-theme="light"] .card .card,
+html[data-theme="light"] #certifications .fb-cert-frame,
+html[data-theme="light"] #certifications .fb-cert-inner {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+/* === METRICS & EYEBROW BOLD FIX (NO SLATE) === */
+/* Hero eyebrow: bold emerald (dark) / deep forest (light), no slate */
+html:not([data-theme="light"]) #about .hero-eyebrow {
+  color: #00ff66 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em;
+}
+html[data-theme="light"] #about .hero-eyebrow {
+  color: #065f46 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em;
+}
+
+/* Metrics bar (3.51 CGPA, Projects, Certifications) */
+html:not([data-theme="light"]) #about .hero-metrics-bar {
+  background: #070c16 !important;
+  border: 1.5px solid rgba(0, 255, 102, 0.35) !important;
+}
+html:not([data-theme="light"]) #about .hero-metric-val {
+  color: #00ff66 !important;
+  font-weight: 800 !important;
+}
+html:not([data-theme="light"]) #about .hero-metric-lbl {
+  color: #f8fafc !important;
+  font-weight: 600 !important;
+}
+html:not([data-theme="light"]) #about .hero-metric-sep {
+  background: rgba(0, 255, 102, 0.3) !important;
+}
+
+html[data-theme="light"] #about .hero-metrics-bar {
+  background: #ffffff !important;
+  border: 1.5px solid #0f172a !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+}
+html[data-theme="light"] #about .hero-metric-val {
+  color: #065f46 !important;
+  font-weight: 800 !important;
+}
+html[data-theme="light"] #about .hero-metric-lbl {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+html[data-theme="light"] #about .hero-metric-sep {
+  background: rgba(15, 23, 42, 0.22) !important;
+}
+
+/* Project card stack chips (React, Vite, Python, ChromaDB, etc.) */
+html:not([data-theme="light"]) #projects :is(.tag, .chip, .badge, .pill, [class*="tag"], [class*="chip"], [class*="stack"]) {
+  background: #0d1626 !important;
+  color: #00ff66 !important;
+  border: 1px solid rgba(0, 255, 102, 0.35) !important;
+  font-weight: 600 !important;
+}
+html[data-theme="light"] #projects :is(.tag, .chip, .badge, .pill, [class*="tag"], [class*="chip"], [class*="stack"]) {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #0f172a !important;
+  font-weight: 600 !important;
+}
+/* === UNIFIED DATES & ACCENTS (ALL SECTIONS) === */
+/* Consistent date/period ("2023 - Present", "Oct 2026 - Nov 2026") & metadata styling */
+html:not([data-theme="light"]) :is(#experience, #education, #certifications, #projects) :is(time, .date, .period, .exp-date, .edu-date, [class*="date"], [class*="period"], [class*="year"]) {
+  color: #00ff66 !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme="light"] :is(#experience, #education, #certifications, #projects) :is(time, .date, .period, .exp-date, .edu-date, [class*="date"], [class*="period"], [class*="year"]) {
+  color: #065f46 !important;
+  font-weight: 800 !important;
+}
+
+html[data-theme="light"] :is(#experience, #education, #certifications, #projects) :is(p, span, li) {
+  color: #0f172a;
+}
+/* === SHARED PILL GEOMETRY (IDENTICAL IN LIGHT & DARK) === */
+:is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+/* Dark theme pills */
+html:not([data-theme="light"]) :is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill) {
+  background: #0d1626;
+  color: #00ff66;
+  border-color: rgba(0, 255, 102, 0.35);
+}
+
+/* Light theme pills: crisp white surface + dark ink (no green clot) */
+html[data-theme="light"] :is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill) {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.28) !important;
+}
+
+html[data-theme="light"] :is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill) :is(svg, span, path) {
+  color: #0f172a !important;
+  stroke: #0f172a !important;
+  fill: none !important;
+}
+
+html[data-theme="light"] :is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill) svg path[fill] {
+  fill: #0f172a !important;
+}
+/* === FORCE TIMELINE-DATE TO MATCH CHIP PILLS (LIGHT) === */
+html[data-theme="light"] :is(.chip, .skill-pill, .badge, .role-badge, .blog-tag-pill, .timeline-date),
+html[data-theme="light"] :is(.chip, .skill-pill, .badge, .role-badge, .blog-tag-pill, .timeline-date) :is(span, svg, path) {
+  background-color: #0f172a !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+  stroke: #ffffff !important;
+}
+
+html[data-theme="light"] .timeline-date {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  box-shadow: none !important;
+}
+/* === UNIFIED PILLS: MATCH TIMELINE-DATE TO CHIPS === */
+:is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  padding: 4px 10px !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+html:not([data-theme="light"]) :is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill) {
+  background: #0d1626 !important;
+  color: #00ff66 !important;
+  border: 1px solid rgba(0, 255, 102, 0.35) !important;
+}
+
+html[data-theme="light"] :is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill),
+html[data-theme="light"] :is(#experience, #certifications, #education, #contact, footer) :is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill) {
+  background: #0f172a !important;
+  background-color: #0f172a !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid #0f172a !important;
+}
+
+html[data-theme="light"] :is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill) :is(span, svg, path),
+html[data-theme="light"] :is(#experience, #certifications, #education, #contact, footer) :is(.badge, .role-badge, .skill-pill, .chip, .timeline-date, .blog-tag-pill) :is(span, svg, path) {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}

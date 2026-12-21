@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import PortfolioView from "./components/PortfolioView.jsx";
 import AdminPanel from "./components/AdminPanel.jsx";
+import BlogView from "./components/BlogView.jsx";
 import IntroLoader from "./components/IntroLoader.jsx";
 
 export default function App() {
@@ -29,7 +30,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (route === "#/" || route === "" || route.startsWith("#/u/")) {
+    if (route === "#/" || route === "" || route === "#/blog" || route.startsWith("#/u/")) {
       const target = route.startsWith("#/u/") ? `/portfolio/${route.replace("#/u/", "").trim()}` : "/primary";
       setLoading(true);
       setErr("");
@@ -51,6 +52,9 @@ export default function App() {
         <AnimatePresence mode="wait">
           {(route === "#/" || route === "" || route.startsWith("#/u/")) && (
             <PortfolioView activePortfolio={activePortfolio} loading={loading} err={err} />
+          )}
+          {route === "#/blog" && (
+            <BlogView activePortfolio={activePortfolio} onBack={() => { window.location.hash = "#/"; }} />
           )}
           {route === "#/admin" && (
             <AdminPanel

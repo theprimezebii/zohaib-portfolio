@@ -8,7 +8,10 @@ from fastapi import HTTPException, Header
 try:
     from config import JWT_SECRET
 except ImportError:
-    from backend.config import JWT_SECRET
+    try:
+        from config import JWT_SECRET
+    except ImportError:
+        from backend.config import JWT_SECRET
 
 def hash_password(password: str, salt: Optional[str] = None) -> str:
     salt = salt or secrets.token_hex(16)

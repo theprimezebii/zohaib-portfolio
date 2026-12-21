@@ -33,6 +33,7 @@ export default function AdminPanel({
   const [proj, setProj] = useState({ title: "", description: "", tech: "", live_url: "", github_url: "", image_base64: "" });
   const [exp, setExp] = useState({ role: "", company: "", period: "", details: "" });
   const [cert, setCert] = useState({ title: "", issuer: "", year: "", link: "", image_base64: "" });
+  const [blogPost, setBlogPost] = useState({ slug: "", title: "", summary: "", content: "", tags: "", date: "", image_base64: "", published: true });
   const [edu, setEdu] = useState({ degree: "", institution: "", period: "", details: "" });
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState("");
@@ -53,7 +54,7 @@ export default function AdminPanel({
       });
       const nextProfile = data?.profile || data;
       if (nextProfile && nextProfile.full_name) {
-        const merged = { skill_groups: [], certifications: [], education: [], resume_url: "", ...nextProfile };
+        const merged = { skill_groups: [], certifications: [], education: [], blog_posts: [], visible_sections: {}, resume_url: "", ...nextProfile };
         setProfile(merged);
         localStorage.setItem("admin_profile_cache", JSON.stringify(merged));
         setDbLoaded(true);
@@ -63,7 +64,7 @@ export default function AdminPanel({
       try {
         const fallback = await request("/primary", { cache: "no-store" });
         if (fallback?.profile?.full_name) {
-          const merged = { skill_groups: [], certifications: [], education: [], resume_url: "", ...fallback.profile };
+          const merged = { skill_groups: [], certifications: [], education: [], blog_posts: [], visible_sections: {}, resume_url: "", ...fallback.profile };
           setProfile(merged);
           setDbLoaded(true);
           if (showToast) notify("Synced (Fallback)", "Loaded latest live portfolio from MongoDB Atlas.");
@@ -107,7 +108,7 @@ export default function AdminPanel({
       localStorage.setItem("pf_token", data.token);
       localStorage.setItem("pf_user", data.username);
       setToken(data.token); setMeUser(data.username);
-      setProfile({ skill_groups: [], certifications: [], education: [], resume_url: "", ...data.profile });
+      setProfile({ skill_groups: [], certifications: [], education: [], blog_posts: [], visible_sections: {}, resume_url: "", ...data.profile });
       setMsg("Logged in!");
     } catch (e) {
       setErr(e.name === "AbortError" ? "Request cancelled or timed out." : e.message);
@@ -245,7 +246,14 @@ export default function AdminPanel({
               {(profile.projects || []).map((pr, i) => (
                 <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: 10, border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10 }}>
                   <span><strong>{pr.title}</strong> {pr.image_base64 ? "??" : ""}</span>
-                  <button className="btn btn-danger btn-sm" type="button" onClick={() => setProfile({ ...profile, projects: profile.projects.filter((_, idx) => idx !== i) })}><Trash2 size={14} /></button>
+                  <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                    <button className="btn btn-sm" type="button" onClick={() => {
+                      const next = [...(profile.projects || [])];
+                      next[i] = { ...next[i], published: next[i].published === false ? true : false };
+                      setProfile({ ...profile, projects: next });
+                    }}>{pr.published === false ? "Draft (Click to Publish)" : "Published"}</button>
+                    <button className="btn btn-danger btn-sm" type="button" onClick={() => setProfile({ ...profile, projects: profile.projects.filter((_, idx) => idx !== i) })}><Trash2 size={14} /></button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -275,6 +283,81 @@ export default function AdminPanel({
           </div>
 
           <div className="glass">
+            <h3 style={{ marginBottom: 12 }}>Technical Blog &amp; Research</h3>
+            <input className="input" placeholder="Article Title" value={blogPost.title} onChange={e => {
+              const title = e.target.value;
+              const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+              setBlogPost({ ...blogPost, title, slug });
+            }} />
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <input className="input" placeholder="URL Slug (auto)" value={blogPost.slug} onChange={e => setBlogPost({ ...blogPost, slug: e.target.value })} />
+              <input className="input" placeholder="Date (e.g. Dec 2026)" value={blogPost.date} onChange={e => setBlogPost({ ...blogPost, date: e.target.value })} />
+            </div>
+            <input className="input" placeholder="Short Summary" value={blogPost.summary} onChange={e => setBlogPost({ ...blogPost, summary: e.target.value })} />
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 6 }}>
+              {[
+                { label: "B", title: "Bold", open: "<b>", close: "</b>", style: { fontWeight: 700 } },
+                { label: "I", title: "Italic", open: "<i>", close: "</i>", style: { fontStyle: "italic" } },
+                { label: "U", title: "Underline", open: "<u>", close: "</u>", style: { textDecoration: "underline" } },
+                { label: "? List", title: "Unordered List", open: "<ul>\n  <li>", close: "</li>\n</ul>" },
+                { label: "1. List", title: "Ordered List", open: "<ol>\n  <li>", close: "</li>\n</ol>" },
+                { label: "Highlight", title: "Highlight Background", open: "<mark style=\"background:#00FF66;color:#05080d;padding:0 4px;border-radius:3px\">", close: "</mark>" },
+                { label: "</> Copy Block", title: "Insert Copyable Code Block", open: "\n```bash\n", close: "\n```\n" },
+              ].map((btn) => (
+                <button
+                  key={btn.label}
+                  type="button"
+                  title={btn.title}
+                  className="btn btn-sm"
+                  style={{ padding: "4px 10px", fontSize: 12, ...(btn.style || {}) }}
+                  onClick={() => {
+                    const el = document.getElementById("blog-content-editor");
+                    const val = blogPost.content || "";
+                    if (!el) return;
+                    const start = el.selectionStart;
+                    const end = el.selectionEnd;
+                    const selected = val.slice(start, end) || btn.title;
+                    const next = val.slice(0, start) + btn.open + selected + btn.close + val.slice(end);
+                    setBlogPost({ ...blogPost, content: next });
+                  }}
+                >
+                  {btn.label}
+                </button>
+              ))}
+            </div>
+            <textarea id="blog-content-editor" className="input" rows={6} placeholder="Full article / write-up content ? use the toolbar above for Bold, Italic, Lists, Highlight, or Copyable Code Blocks." value={blogPost.content} onChange={e => setBlogPost({ ...blogPost, content: e.target.value })} />
+            <input className="input" placeholder="Tags (comma separated, e.g. SOC, Blue Team, Nmap)" value={blogPost.tags} onChange={e => setBlogPost({ ...blogPost, tags: e.target.value })} />
+            <label>Cover Image (optional, max 1.5 MB)</label>
+            <input className="input" type="file" accept="image/*" onChange={e => readImageFile(e.target.files?.[0], (b64) => setBlogPost(b => ({ ...b, image_base64: b64 })))} />
+            <label style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}>
+              <input type="checkbox" checked={blogPost.published !== false} onChange={e => setBlogPost({ ...blogPost, published: e.target.checked })} />
+              Publish immediately
+            </label>
+            <button className="btn" type="button" onClick={() => {
+              if (!blogPost.title.trim()) return;
+              const tags = blogPost.tags.split(",").map(t => t.trim()).filter(Boolean);
+              setProfile({ ...profile, blog_posts: [...(profile.blog_posts || []), { ...blogPost, tags }] });
+              setBlogPost({ slug: "", title: "", summary: "", content: "", tags: "", date: "", image_base64: "", published: true });
+            }}><Plus size={15} /> Add Article</button>
+            <div style={{ marginTop: 12, display: "grid", gap: 8 }}>
+              {(profile.blog_posts || []).map((post, i) => (
+                <div key={i} className="item-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                  <div>
+                    <strong>{post.title}</strong>
+                    <div style={{ fontSize: 12, opacity: 0.7 }}>{post.date || "No date"} ? {post.published === false ? "Draft" : "Published"}</div>
+                  </div>
+                  <div style={{ display: "flex", gap: 8 }}>
+                    <button className="btn btn-sm" type="button" onClick={() => {
+                      const next = [...(profile.blog_posts || [])];
+                      next[i] = { ...next[i], published: next[i].published === false ? true : false };
+                      setProfile({ ...profile, blog_posts: next });
+                    }}>{post.published === false ? "Publish" : "Unpublish"}</button>
+                    <button className="btn btn-danger btn-sm" type="button" onClick={() => setProfile({ ...profile, blog_posts: profile.blog_posts.filter((_, idx) => idx !== i) })}><Trash2 size={14} /></button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <hr style={{ margin: "24px 0", opacity: 0.15 }} />
             <h3 style={{ marginBottom: 12 }}>Certifications (with Link & Image)</h3>
             <div className="grid-2">
               <input className="input" placeholder="Certificate Title" value={cert.title} onChange={e => setCert({ ...cert, title: e.target.value })} />

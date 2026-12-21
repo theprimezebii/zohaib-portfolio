@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Dict
 from pydantic import BaseModel, Field
 
 class SkillGroup(BaseModel):
@@ -13,6 +13,17 @@ class ProjectItem(BaseModel):
     github_url: str = ""
     link: str = ""
     image_base64: str = ""
+    published: bool = True
+
+class BlogPostItem(BaseModel):
+    slug: str = ""
+    title: str
+    summary: str = ""
+    content: str = ""
+    tags: List[str] = []
+    date: str = ""
+    image_base64: str = ""
+    published: bool = True
 
 class ExperienceItem(BaseModel):
     role: str
@@ -46,9 +57,11 @@ class ProfileData(BaseModel):
     skills: List[str] = []
     skill_groups: List[SkillGroup] = []
     projects: List[ProjectItem] = []
+    blog_posts: List[BlogPostItem] = []
     experience: List[ExperienceItem] = []
     certifications: List[CertificationItem] = []
     education: List[EducationItem] = []
+    visible_sections: Dict[str, bool] = {}
 
 class AuthPayload(BaseModel):
     username: str = Field(..., min_length=3, max_length=32)

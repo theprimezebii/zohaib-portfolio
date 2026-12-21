@@ -192,7 +192,7 @@ export default function PortfolioView({ activePortfolio, loading, err }) {
 
             {/* Services */}
             <section id="services" className="section">
-              <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp}>
+              <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp}>
                 <Cpu size={20} color="#38bdf8" /> Services
               </motion.h2>
               <p className="section-sub">How I can contribute to your team or project.</p>
@@ -200,7 +200,7 @@ export default function PortfolioView({ activePortfolio, loading, err }) {
                 {SERVICES.map((srv, i) => {
                   const Icon = srv.icon;
                   return (
-                    <motion.div key={i} className="glass card-equal" custom={i} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp} whileHover={{ y: -5 }}>
+                    <motion.div key={i} className="glass card-equal" custom={i} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp} whileHover={{ y: -5 }}>
                       <div className="service-icon"><Icon size={22} /></div>
                       <h3 style={{ fontSize: "1.08rem", marginBottom: 8 }}>{srv.title}</h3>
                       <p style={{ color: "var(--muted)", fontSize: "0.88rem", lineHeight: 1.6 }}>{srv.desc}</p>
@@ -213,13 +213,13 @@ export default function PortfolioView({ activePortfolio, loading, err }) {
             {/* Categorized Skills */}
             {groups.length > 0 && (
               <section id="skills" className="section">
-                <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp}>
+                <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp}>
                   <Sparkles size={20} color="#38bdf8" /> Skills & Technical Stack
                 </motion.h2>
                 <p className="section-sub">Grouped by domain for quick scanning.</p>
                 <div className="grid-2">
                   {groups.map((grp, i) => (
-                    <motion.div key={i} className="glass card-equal" custom={i} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp}>
+                    <motion.div key={i} className="glass card-equal" custom={i} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp}>
                       <h3 style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "1.08rem", color: "var(--accent)" }}>
                         <Layers size={16} /> {grp.category}
                       </h3>
@@ -235,7 +235,7 @@ export default function PortfolioView({ activePortfolio, loading, err }) {
             {/* Projects with Hover Overlay + Mobile Action Buttons */}
             {p.projects?.length > 0 && (
               <section id="projects" className="section">
-                <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp}>
+                <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp}>
                   <FolderGit2 size={20} color="#38bdf8" /> Featured Projects
                 </motion.h2>
                 <p className="section-sub">Hover over a project preview on desktop (or use buttons below on mobile) for Live Demo & GitHub.</p>
@@ -245,7 +245,7 @@ export default function PortfolioView({ activePortfolio, loading, err }) {
                     const gh = pr.github_url || "";
                     return (
                       <motion.article key={i} className="glass card-equal"
-                        custom={i} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp}>
+                        custom={i} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp}>
                         <div className="card-img-wrap">
                           {pr.image_base64
                             ? <img src={pr.image_base64} alt={pr.title} className="card-img" loading="lazy" />
@@ -314,13 +314,13 @@ export default function PortfolioView({ activePortfolio, loading, err }) {
             {/* Experience Section */}
             {p.experience?.length > 0 && (
               <section id="experience" className="section">
-                <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp}>
+                <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp}>
                   <Briefcase size={20} color="#38bdf8" /> Experience
                 </motion.h2>
                 <p className="section-sub">Hands-on internships, networking, security, and volunteer roles.</p>
                 <div className="exp-list">
                   {p.experience.map((ex, i) => (
-                    <motion.div key={i} className="glass exp-card" custom={i} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp}>
+                    <motion.div key={i} className="glass exp-card" custom={i} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp}>
                       <div className="exp-icon"><Building2 size={20} /></div>
                       <div>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10, marginBottom: 6 }}>
@@ -340,14 +340,17 @@ export default function PortfolioView({ activePortfolio, loading, err }) {
 
             {/* Certifications with Fallback & View Certificate Button */}
             {p.certifications?.length > 0 && (
-              <section id="certifications" className="section">
-                <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp}>
+              
+
+
+      <section id="certifications" className="section">
+                <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp}>
                   <Award size={20} color="#38bdf8" /> Certifications & Training
                 </motion.h2>
                 <p className="section-sub">Verified coursework, bootcamps, and technical badges.</p>
                 <div className="grid-certs">
                   {p.certifications.map((c, i) => (
-                    <motion.article key={i} className="glass card-equal" custom={i} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp} whileHover={{ y: -5 }}>
+                    <motion.article key={i} className="glass card-equal" custom={i} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp} whileHover={{ y: -5 }}>
                       <div className="card-img-wrap">
                         {c.image_base64 && !imgErrors[`c-${i}`]
                           ? <img src={c.image_base64} alt={c.title} className="card-img" loading="lazy" onError={() => setImgErrors(e => ({ ...e, [`c-${i}`]: true }))} />
@@ -384,12 +387,12 @@ export default function PortfolioView({ activePortfolio, loading, err }) {
             {/* Education */}
             {p.education?.length > 0 && (
               <section id="education" className="section">
-                <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp}>
+                <motion.h2 className="section-title" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp}>
                   <GraduationCap size={20} color="#38bdf8" /> Education
                 </motion.h2>
                 <div className="grid-2">
                   {p.education.map((ed, i) => (
-                    <motion.article key={i} className="glass edu-card" custom={i} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp} whileHover={{ y: -4 }}>
+                    <motion.article key={i} className="glass edu-card" custom={i} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp} whileHover={{ y: -4 }}>
                       <div className="edu-header">
                         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                           <div className="edu-icon-box"><GraduationCap size={22} /></div>
@@ -414,7 +417,7 @@ export default function PortfolioView({ activePortfolio, loading, err }) {
             {/* Get In Touch */}
             <section id="contact" className="section">
               <div className="contact-card-wrap">
-                <motion.h2 className="section-title" style={{ justifyContent: "center" }} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.12 }} variants={fadeUp}>
+                <motion.h2 className="section-title" style={{ justifyContent: "center" }} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={fadeUp}>
                   <Mail size={20} color="#38bdf8" /> Get In Touch
                 </motion.h2>
                 <p className="section-sub" style={{ textAlign: "center" }}>
@@ -447,7 +450,9 @@ export default function PortfolioView({ activePortfolio, loading, err }) {
                     <Send size={15} /> {sending ? "Sending..." : "Send Message"}
                   </button>
                 </form>
-              </div>
+              
+
+    </div>
             </section>
           </>
         );
