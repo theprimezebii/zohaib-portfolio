@@ -77,5 +77,83 @@
     "date": "2026-12-21",
     "image_base64": "",
     "published": true
+  },
+  {
+    "slug": "nmap-service-enumeration-safe-recon-workflow",
+    "title": "Nmap Service Enumeration & Safe Reconnaissance: Practical Lab Workflow",
+    "summary": "A repeatable Nmap reconnaissance workflow covering host discovery, version detection, script caveats, and turning raw port outputs into accurate asset inventories.",
+    "date": "2026-12-21",
+    "image_base64": "",
+    "published": true,
+    "tags": [
+      "Nmap",
+      "Reconnaissance",
+      "VAPT",
+      "Network Security"
+    ],
+    "content": "<h2>Why Reconnaissance Needs Discipline Before Scanning</h2><p>Blindly running aggressive port sweeps wastes time, creates noisy telemetry, and can destabilize lab targets. Start with scope verification, timing profiles, and separating external assumptions from internal subnets.</p><h3>Repeatable Scan Progression</h3><ol><li><strong>Live Host &amp; Port Baseline:</strong> Identify reachable hosts and open listeners.</li><li><strong>Service &amp; Banner Fingerprinting:</strong> Confirm actual daemons rather than trusting port numbers.</li><li><strong>Targeted Validation:</strong> Pair NSE checks with manual triage to cut false positives.</li></ol><pre><code>nmap -sn &lt;lab-subnet&gt;\nnmap -sS -sV --version-light -oA recon/services &lt;authorized-target&gt;</code></pre>"
+  },
+  {
+    "slug": "burp-suite-web-vulnerability-triage-checklist",
+    "title": "Web Application Security Triage with Burp Suite: Auth, Input & Session Checks",
+    "summary": "How to structure manual Burp Suite testing around authentication flows, authorization boundaries, input reflection, and reproducible proof-of-concept notes.",
+    "date": "2026-12-21",
+    "image_base64": "",
+    "published": true,
+    "tags": [
+      "Burp Suite",
+      "Web Security",
+      "OWASP",
+      "AppSec"
+    ],
+    "content": "<h2>Automated Scanners Miss Business Logic</h2><p>DAST templates catch common misconfigurations, yet broken object-level authorization, workflow bypasses, and subtle session flaws require human request analysis.</p><ul><li><strong>Access Control:</strong> Test horizontal and vertical role transitions with clean token swaps.</li><li><strong>Session &amp; Cookie Hygiene:</strong> Verify <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>, and logout invalidation.</li><li><strong>Input Boundaries:</strong> Track parameter flow across queries, templates, and JSON responses.</li></ul><blockquote><p>A finding is actionable only when developers can reproduce it with minimal requests and a clear fix check.</p></blockquote>"
+  },
+  {
+    "slug": "dns-dhcp-vlan-troubleshooting-campus-networks",
+    "title": "DNS, DHCP & VLAN Troubleshooting: Fixing Real Campus & Office Outages",
+    "summary": "Step-by-step network troubleshooting for IT support engineers dealing with split-horizon DNS, rogue leases, VLAN mismatches, and intermittent packet loss.",
+    "date": "2026-12-21",
+    "image_base64": "",
+    "published": true,
+    "tags": [
+      "DNS",
+      "DHCP",
+      "VLAN",
+      "Networking",
+      "IT Support"
+    ],
+    "content": "<h2>When Internet Looks Down, Check Name Resolution First</h2><p>Users rarely distinguish between ISP transit loss, exhausted DHCP scopes, and broken internal DNS forwarders. Isolating layer-by-layer symptoms prevents unnecessary reboots.</p><ol><li><strong>IP &amp; Gateway:</strong> Confirm client lease, subnet mask, and ARP resolution.</li><li><strong>VLAN &amp; Trunking:</strong> Verify tagged vs. untagged switch port assignments.</li><li><strong>DNS Authority &amp; TTL:</strong> Compare local resolver answers against authoritative records.</li></ol>"
+  },
+  {
+    "slug": "linux-hardening-ssh-journald-incident-readiness",
+    "title": "Linux Server Hardening & Log Readiness for SOC Investigations",
+    "summary": "Practical Ubuntu/Linux baseline controls—SSH hygiene, least-privilege sudoers, service minimization, and structured log retention for faster triage.",
+    "date": "2026-12-21",
+    "image_base64": "",
+    "published": true,
+    "tags": [
+      "Linux",
+      "Hardening",
+      "SSH",
+      "Blue Team",
+      "Ubuntu"
+    ],
+    "content": "<h2>Baseline Hardening Without Breaking Operations</h2><p>Over-aggressive lockdown scripts can lock out admins or break monitoring agents. Focus first on high-leverage controls that shrink attack surface and preserve telemetry.</p><ul><li><strong>SSH Access:</strong> Prefer key auth, restrict source ranges, and audit sudoers.</li><li><strong>Service Hygiene:</strong> Audit listening sockets and remove unused daemons.</li><li><strong>Audit Trails:</strong> Keep synchronized NTP clocks and ship auth/kernel logs off-host.</li></ul>"
+  },
+  {
+    "slug": "fastapi-mongodb-portfolio-cms-schema-discipline",
+    "title": "FastAPI & MongoDB CMS Architecture: Schema Validation, Caching & Safe Writes",
+    "summary": "Lessons from building a portfolio CMS with FastAPI, Pydantic models, and MongoDB Atlas—avoiding silent schema drift, cache staleness, and broken payloads.",
+    "date": "2026-12-21",
+    "image_base64": "",
+    "published": true,
+    "tags": [
+      "FastAPI",
+      "MongoDB",
+      "Pydantic",
+      "Backend",
+      "CMS"
+    ],
+    "content": "<h2>Why Strict Schemas Save Full-Stack Teams Hours</h2><p>Nested documents like <code>profile.blog_posts</code> drift quickly when frontend forms, seed scripts, and database writes disagree on field names.</p><ul><li><strong>Decorator Hygiene:</strong> Keep route decorators directly above their handlers.</li><li><strong>Cache Invalidation:</strong> Evict per-user caches on write and check <code>/api/primary</code>.</li><li><strong>BOM-Free Automation:</strong> Standardize UTF-8 without BOM across scripts.</li></ul>"
   }
 ]
