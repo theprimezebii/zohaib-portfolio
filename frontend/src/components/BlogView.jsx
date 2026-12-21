@@ -315,6 +315,16 @@ export default function BlogView({ activePortfolio, onBack }) {
           background: #ffffff !important;
           color: #0f172a !important;
         }
+        @media (max-width: 640px) {
+          .container { padding-left: 14px !important; padding-right: 14px !important; }
+          .blog-hero-header { padding: 20px 16px !important; }
+          .blog-reader-card { border-radius: 14px !important; }
+          .blog-reader-body { padding: 18px 14px !important; font-size: 15px !important; line-height: 1.68 !important; overflow-wrap: anywhere; }
+          .blog-reader-body pre, .blog-reader-body code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+          .blog-reader-body h2 { font-size: 1.25rem !important; }
+          .blog-reader-body h3 { font-size: 1.08rem !important; }
+        }
+
         html[data-theme="light"] .blog-prose { color: #1e293b !important; }
         html[data-theme="light"] .blog-prose b, html[data-theme="light"] .blog-prose strong { color: #0f172a !important; }
         html[data-theme="light"] .blog-prose i, html[data-theme="light"] .blog-prose em { color: #312e81 !important; }
@@ -398,7 +408,7 @@ export default function BlogView({ activePortfolio, onBack }) {
                 No articles published yet. Add your first post from <strong>#/admin</strong>.
               </div>
             ) : (
-              <div style={{ display: "grid", gap: 22, gridTemplateColumns: "repeat(auto-fill, minmax(310px, 1fr))" }}>
+              <div style={{ display: "grid", gap: 22, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))" }}>
                 {posts.map((post, i) => (
                   <article
                     key={post.slug || i}

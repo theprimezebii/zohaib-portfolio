@@ -133,8 +133,6 @@ def get_portfolio(username: str):
     _PORTFOLIO_CACHE[uname] = (now + _PORTFOLIO_CACHE_TTL, user)
     return user
 
-@app.put("/api/portfolio/me")
-
 def _compress_base64_image(val: str, max_dim: int = 900, quality: int = 78) -> str:
     if not isinstance(val, str) or not val.startswith("data:image/") or ";base64," not in val or len(val) < 60_000:
         return val
@@ -164,6 +162,7 @@ def _compress_profile_images(obj):
         return _compress_base64_image(obj)
     return obj
 
+@app.put("/api/portfolio/me")
 def update_my_portfolio(profile: ProfileData, username: str = Depends(verify_token)):
     db = get_db()
     res = db["portfolios"].update_one(

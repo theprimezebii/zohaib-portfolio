@@ -2143,3 +2143,9 @@ html[data-theme="light"] .card :is(input, textarea, select)::placeholder {
   color: #475569 !important;
   opacity: 1 !important;
 }
+
+
+@media (max-width: 720px) {
+  .container { padding-left: 14px !important; padding-right: 14px !important; }
+  .footer-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+}

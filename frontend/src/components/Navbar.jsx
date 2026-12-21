@@ -107,11 +107,7 @@ export default function Navbar({ name = "Zohaib Madni", email = "theprimezebii@g
           ))}
         </nav>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          {email && (
-            <a href={`mailto:${email}`} className="btn btn-primary btn-sm">
-              Hire Me
-            </a>
-          )}
+          
           <button
             type="button"
             onClick={toggleTheme}

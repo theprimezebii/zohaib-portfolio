@@ -1,0 +1,81 @@
+[
+  {
+    "slug": "guardloop-mapta-ai-red-team-agent-mitre-attack",
+    "title": "GuardLoop (MAPTA): Designing a Structured AI Red-Team Agent with RAG and MITRE ATT&CK",
+    "summary": "How GuardLoop separates planning, technical execution, and retrieval inside an OODA loop so AI-assisted red teaming stays auditable and grounded in MITRE ATT&CK.",
+    "content": "<h2>Why Unstructured LLM Agents Fail in Red Teaming</h2>\n<p>Raw prompt-chaining breaks down quickly during authorized security assessments. Models hallucinate command flags, skip enumeration boundaries, and lose track of prior findings. <strong>GuardLoop</strong> addresses this with <strong>MAPTA</strong> (Multi-Agent Planning, Technical, and Retrieval Architecture), keeping every action tied to explicit state and defensive mapping.</p>\n<h3>Core Architecture: OODA + MAPTA</h3>\n<ol>\n  <li><strong>Observe &amp; Retrieve:</strong> Collect scoped reconnaissance artifacts and query ChromaDB for verified playbook snippets rather than relying on parametric memory.</li>\n  <li><strong>Orient with MITRE ATT&amp;CK:</strong> Map observed behaviors and candidate techniques to ATT&amp;CK tactics so findings remain legible to SOC teams.</li>\n  <li><strong>Decide (Planner Agent):</strong> Produce a constrained step queue with explicit preconditions and rollback notes.</li>\n  <li><strong>Act (Technical Agent):</strong> Execute scoped checks in isolated lab environments and capture raw evidence.</li>\n</ol>\n<h3>Grounding Playbooks with RAG</h3>\n<ul>\n  <li>Store versioned remediation and verification notes alongside technique IDs.</li>\n  <li>Chunk by procedure, detection signal, and false-positive caveat rather than raw PDF dumps.</li>\n  <li>Require citations to retrieved playbook IDs before summarizing risk severity.</li>\n</ul>\n<blockquote><p>A red-team agent is only as useful as its verification trail. Structured timelines and compensating controls let blue teams reproduce issues in minutes.</p></blockquote>",
+    "tags": [
+      "GuardLoop",
+      "MAPTA",
+      "MITRE ATT&CK",
+      "RAG",
+      "AI Red Teaming"
+    ],
+    "date": "2026-12-21",
+    "image_base64": "",
+    "published": true
+  },
+  {
+    "slug": "cybersaathi-offline-bilingual-phishing-awareness-pakistan",
+    "title": "CyberSaathi: Engineering Local-First Bilingual Phishing Awareness in English and Urdu",
+    "summary": "A practical blueprint for rule-based bilingual message screening, URL/domain heuristics, and clear user warnings when live reputation APIs are unavailable.",
+    "content": "<h2>The Connectivity Gap in Security Tooling</h2>\n<p>Most browser extensions and link scanners assume fast, uninterrupted cloud access and English-only templates. In real households and campuses, scams arrive over SMS, WhatsApp forwards, and localized lures in English, Urdu, and Roman Urdu.</p>\n<h3>Designing a Deterministic Heuristic Pipeline</h3>\n<ul>\n  <li><strong>URL &amp; Domain Signals:</strong> Flag lookalike TLDs, excessive subdomains, IP-literal hosts, and mixed-script anomalies.</li>\n  <li><strong>Urgency &amp; Credential Patterns:</strong> Score high-pressure phrasing (account suspension, OTP requests, fee deadlines) across bilingual lexicons.</li>\n  <li><strong>Explainable Output:</strong> Surface why a message scored high instead of an opaque warning that trains users to dismiss alerts.</li>\n</ul>\n<h3>Setting Honest Scope Boundaries</h3>\n<p>A local heuristic prototype does not replace EDR, sandboxing, or live threat intelligence. Documenting false positives and false negatives upfront keeps demos and community workshops credible.</p>",
+    "tags": [
+      "CyberSaathi",
+      "Phishing Defense",
+      "Urdu Security",
+      "Heuristics"
+    ],
+    "date": "2026-12-21",
+    "image_base64": "",
+    "published": true
+  },
+  {
+    "slug": "soc-analyst-lab-nmap-openvas-wireshark-triage",
+    "title": "Hands-On SOC Analyst Lab: Turning Nmap, OpenVAS, and Packet Captures into Triage Notes",
+    "summary": "How to structure repeatable lab runs so scans do not end as screenshots?turning service banners, CVEs, and PCAPs into prioritized remediation tickets.",
+    "content": "<h2>Moving Beyond Checkbox Scans</h2>\n<p>Running a port scanner or vulnerability template is easy; proving exploitability, business impact, and detection coverage is where analysts grow. Keep every lab run inside a consistent folder structure with timestamps, target scope, and raw command logs.</p>\n<h3>Phase 1: Service &amp; Banner Verification</h3>\n<pre><code>nmap -sV -sC -oA scans/baseline_target &lt;authorized-lab-ip&gt;</code></pre>\n<p>Separate exposed management interfaces (SSH, RDP, admin panels) from standard web ports before correlating CVEs.</p>\n<h3>Phase 2: Vulnerability Correlation &amp; Packet Triage</h3>\n<ul>\n  <li>Deduplicate OpenVAS results by host and underlying service before writing remediation notes.</li>\n  <li>Filter Wireshark and <code>tshark</code> captures for DNS anomalies, retransmissions, and cleartext auth handshakes.</li>\n  <li>Pair packet evidence with host logs to draft a concrete detection rule or firewall change.</li>\n</ul>",
+    "tags": [
+      "SOC Analyst",
+      "Nmap",
+      "OpenVAS",
+      "Wireshark",
+      "Blue Team"
+    ],
+    "date": "2026-12-21",
+    "image_base64": "",
+    "published": true
+  },
+  {
+    "slug": "enterprise-it-support-lan-cctv-attendance-reliability",
+    "title": "IT Support & Networking in the Field: Hardening LAN Cabling, Attendance Appliances, and CCTV",
+    "summary": "Operational lessons from campus and office environments on eliminating intermittent drops, keeping asset registers accurate, and isolating appliance networks.",
+    "content": "<h2>Why Small Infrastructure Bugs Compound</h2>\n<p>Intermittent disconnects rarely come from a single dramatic failure. Loose patch panels, duplicate IP assignments, unmonitored PoE switches, and drifted device clocks quietly degrade biometric attendance systems and CCTV recording together.</p>\n<h3>Field Diagnostic Order</h3>\n<ol>\n  <li><strong>Layer 1 &amp; Power:</strong> Verify link lights, termination quality, and PoE budget before changing controller configs.</li>\n  <li><strong>Addressing &amp; Name Resolution:</strong> Confirm DHCP leases, reservations, gateway reachability, and DNS responses.</li>\n  <li><strong>Time Sync &amp; Storage:</strong> Ensure NTP sync on recorders and appliances so audit timestamps align with firewall logs.</li>\n</ol>\n<h3>Documentation That Prevents Repeat Tickets</h3>\n<p>Maintain one register mapping switch ports, VLANs, MAC addresses, and warranty dates so escalations start with facts instead of guesswork.</p>",
+    "tags": [
+      "IT Support",
+      "Networking",
+      "LAN",
+      "CCTV",
+      "Asset Inventory"
+    ],
+    "date": "2026-12-21",
+    "image_base64": "",
+    "published": true
+  },
+  {
+    "slug": "digest-ezo-local-cloud-llm-workflows-developers",
+    "title": "Digest & EZO: Practical Patterns for Local Ollama Models, Cloud Fallbacks, and Clean Builds",
+    "summary": "How to keep laptops responsive while building desktop assistants and summarization pipelines?covering unload policies, encoding traps, and structured outputs.",
+    "content": "<h2>Balancing Latency, Privacy, and Hardware Limits</h2>\n<p>Routing every request to cloud APIs adds cost and latency, while keeping heavy local models pinned in memory starves terminals, browsers, and VMs. Run short local tasks on demand and keep cloud endpoints as explicit fallbacks.</p>\n<h3>Engineering Guardrails That Prevent Regressions</h3>\n<ul>\n  <li><strong>On-Demand Lifecycle:</strong> Avoid keeping multiple quantized models resident during virtualization or production builds.</li>\n  <li><strong>Encoding &amp; Config Hygiene:</strong> Strip UTF-8 BOMs from env files and validate schema defaults before deployment.</li>\n  <li><strong>Idempotent Persistence:</strong> Store normalized summaries, source metadata, and status states in MongoDB so retries stay safe.</li>\n</ul>",
+    "tags": [
+      "Ollama",
+      "FastAPI",
+      "MongoDB",
+      "LLM Engineering",
+      "DX"
+    ],
+    "date": "2026-12-21",
+    "image_base64": "",
+    "published": true
+  }
+]
